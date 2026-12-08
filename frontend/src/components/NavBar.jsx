@@ -16,15 +16,22 @@ function NavBar() {
 
   return (
     <nav className="navbar">
-      <Link to={token ? '/my-parcels' : '/'} className="navbar-brand">
+      <Link
+        to={token ? (role === 'agent' ? '/agent' : '/my-parcels') : '/'}
+        className="navbar-brand"
+      >
         SwiftParcel
       </Link>
 
       <div className="navbar-links">
         {token ? (
           <>
-            <Link to="/book">Book Parcel</Link>
-            <Link to="/my-parcels">My Parcels</Link>
+            {role === 'customer' && (
+              <>
+                <Link to="/book">Book Parcel</Link>
+                <Link to="/my-parcels">My Parcels</Link>
+              </>
+            )}
             {role === 'agent' && <Link to="/agent">Agent Panel</Link>}
             {customer && (
               <span style={{ color: '#93c5fd', fontSize: '0.85rem' }}>

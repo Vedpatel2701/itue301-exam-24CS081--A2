@@ -84,7 +84,7 @@ swiftparcel-exam/
 This is a seeded demo agent account created automatically when you run the backend seed script (`backend/seed.js`), allowing access to `/agent` (`AgentPanel`) and agent-restricted API endpoints (`PATCH /api/v1/hubs/:id`, `PATCH /api/v1/parcels/:id/status`).
 
 **Customer Login**
-- Customers can register through the application (`POST /api/v1/auth/register`) and then sign in on the Login page (`/`).
+- Customers can register directly on the Login page (`/`) using **Create a customer account** (`POST /api/v1/auth/register`) and sign in immediately with the `customer` role.
 
 ## Installation & Run Instructions
 

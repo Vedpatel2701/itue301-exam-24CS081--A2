@@ -9,7 +9,7 @@ import { useAuth } from '../context/AuthContext';
 const API = import.meta.env.VITE_API_URL || 'http://localhost:5000/api/v1';
 
 function BookParcelPage() {
-  const { token, logout } = useAuth();
+  const { token, role, logout } = useAuth();
   const navigate = useNavigate();
 
   const [hubs, setHubs] = useState([]);
@@ -57,6 +57,11 @@ function BookParcelPage() {
     e.preventDefault();
     setError('');
     setBookedTrackingId('');
+
+    if (role !== 'customer') {
+      setError('Only customer accounts can book parcels. Please register or sign in as a customer.');
+      return;
+    }
 
     if (!originHubId) {
       setError('Please select an origin hub');
